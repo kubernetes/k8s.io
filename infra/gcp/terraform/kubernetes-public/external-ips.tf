@@ -45,6 +45,13 @@ locals {
       name = "k8s-io-ingress-prod-v6",
       ipv6 = true
     },
+    redirector-v4-prod = {
+      name = "redirector-v4-prod"
+    },
+    redirector-v6-prod = {
+      name = "redirector-v6-prod"
+      ipv6 = true
+    },
     perf-dash = {
       name = "perf-dash-k8s-io-ingress-prod",
     },
