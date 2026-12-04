@@ -12,6 +12,10 @@ sub vcl_recv {
   # cri-o/skopeo/podman pass it along and we need to strip it
   unset req.http.Authorization;
 
+  # CloudFront always adds X-Amz-Cf-Id, which will get rejected by GCS if
+  # it's not signed. Instead, we unset it.
+  unset req.http.X-Amz-Cf-Id;
+
   # Prevent edge from caching stale content served from shield
   # https://developer.fastly.com/learning/concepts/stale/#shielding-considerations
   if (fastly.ff.visits_this_service != 0) {
