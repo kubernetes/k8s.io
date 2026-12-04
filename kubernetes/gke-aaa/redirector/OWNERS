@@ -1,0 +1,11 @@
+# See the OWNERS docs at https://go.k8s.io/owners
+
+approvers:
+  - sig-contributor-experience-leads
+  - sig-k8s-infra-leads
+  - sig-testing-leads
+
+labels:
+  - sig/k8s-infra
+  - sig/contributor-experience
+  - area/apps/k8s.io
