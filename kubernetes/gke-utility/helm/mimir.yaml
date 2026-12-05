@@ -71,6 +71,9 @@ metaMonitoring:
     enabled: true
   dashboards:
     enabled: true
+    annotations:
+      k8s-sidecar-target-directory: null
+      grafana_folder: Mimir
 
 rollout_operator:
   enabled: true

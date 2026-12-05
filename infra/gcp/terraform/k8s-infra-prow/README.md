@@ -7,7 +7,7 @@ This directory defines the GCP project and infrastructure for the Prow CI contro
 - **GCP Project** (`k8s-infra-prow`): The project that hosts the Prow control plane and utility clusters.
 - **Two GKE clusters**:
   - `prow`: runs the CI control plane (hook, deck, tide, sinker, crier, etc.).
-  - `utility`: runs support services (Atlantis, ArgoCD, Istio, cert-manager).
+  - `utility`: runs support services (Atlantis, ArgoCD, Istio, cert-manager) and the monitoring stack (Mimir and Grafana at <https://monitoring.prow.k8s.io>).
 - **VPC**: Dual-stack (IPv4/IPv6) network with Cloud NAT and secondary ranges for both clusters.
 - **Static IP addresses**: Global IPv4/IPv6 for Prow ingress, regional IPs for the utility cluster ingress, and NAT IPs.
 - **GCS buckets**:
