@@ -27,6 +27,8 @@ Kubernetes project infrastructure, managed by the kubernetes community via [sig-
 - `policy`: [open policy agent][opa] policies used by [conftest] to validate resources in this repo
 - `registry.k8s.io`: work-in-progress to support cross-cloud mirroring/hosting of containers and binaries
 
+Prow, build cluster and Fastly dashboards are available at <https://monitoring.prow.k8s.io>.
+
 We provide a [publicly viewable billing report][billing-report] accessible to members of [sig-k8s-infra@kubernetes.io][mailing-list]
 
 Please see <https://git.k8s.io/community/sig-k8s-infra> for more information

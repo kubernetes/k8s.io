@@ -15,3 +15,12 @@ metadata:
     grafana_dashboard: "1"
   annotations:
     grafana_folder: "Fastly"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: boskos-dashboards
+  labels:
+    grafana_dashboard: "1"
+  annotations:
+    grafana_folder: "Boskos"

@@ -24,3 +24,18 @@ spec:
   - port: metrics
     path: /metrics
     interval: 30s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: boskos-metrics
+spec:
+  selector:
+    matchLabels:
+      app: boskos-metrics
+  namespaceSelector:
+    matchNames:
+    - test-pods
+  endpoints:
+    - port: metrics
+      interval: 30s
