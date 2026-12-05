@@ -98,6 +98,8 @@ kind: Service
 metadata:
   name: boskos-metrics
   namespace: test-pods
+  labels:
+    app: boskos-metrics
 spec:
   selector:
     app: boskos

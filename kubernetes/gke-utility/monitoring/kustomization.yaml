@@ -26,6 +26,7 @@ configMapGenerator:
       - dashboards/jobs.json
       - dashboards/organizations.json
       - dashboards/repositories.json
+      - dashboards/nodes.json
 
   - name: fastly-dashboards
     behavior: merge
@@ -40,3 +41,9 @@ configMapGenerator:
       - dashboards-fastly/fastly-thresholds.json
       - dashboards-fastly/fastly-security.json
       - dashboards-fastly/fastly-compute.json
+
+  - name: boskos-dashboards
+    behavior: merge
+    files:
+      - dashboards-boskos/boskos.json
+      - dashboards-boskos/boskos-http.json
