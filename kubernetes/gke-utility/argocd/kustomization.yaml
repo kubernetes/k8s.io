@@ -3,7 +3,7 @@ kind: Kustomization
 namespace: argocd
 
 resources:
-  - github.com/argoproj/argo-cd/manifests/ha/cluster-install?ref=v3.6.1
+  - github.com/argoproj/argo-cd/manifests/ha/cluster-install?ref=v3.6.4
   - extras.yaml
   - clusters.yaml
   - projects.yaml
