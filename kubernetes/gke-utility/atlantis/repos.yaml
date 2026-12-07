@@ -3,6 +3,7 @@ repos:
   - id: github.com/kubernetes/k8s.io
     branch: /main/
     allow_custom_workflows: false # NO CUSTOM WORKLOADS CAN BE SPECIFIED IN THE REPOS
+    allowed_overrides: [workflow]
     allowed_workflows: [aws]
 
 # For AWS, atlantis needs to assume a specific role in each account except the management account
