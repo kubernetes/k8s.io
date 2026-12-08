@@ -1,0 +1,48 @@
+apiVersion: networking.istio.io/v1alpha3
+kind: EnvoyFilter
+metadata:
+  name: gateway-auth-hardening
+spec:
+  targetRefs:
+    - name: istio-ingressgateway
+      kind: Gateway
+      group: gateway.networking.k8s.io
+  configPatches:
+    - applyTo: NETWORK_FILTER
+      match:
+        context: GATEWAY
+        listener:
+          filterChain:
+            filter:
+              name: envoy.filters.network.http_connection_manager
+      patch:
+        operation: MERGE
+        value:
+          name: envoy.filters.network.http_connection_manager
+          typed_config:
+            "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+            strip_any_host_port: true
+            strip_trailing_host_dot: true
+    - applyTo: HTTP_FILTER
+      match:
+        context: GATEWAY
+        listener:
+          filterChain:
+            filter:
+              name: envoy.filters.network.http_connection_manager
+      patch:
+        operation: INSERT_FIRST
+        value:
+          name: istio.strip-untrusted-auth-headers
+          typed_config:
+            "@type": type.googleapis.com/envoy.extensions.filters.http.header_mutation.v3.HeaderMutation
+            mutations:
+              request_mutations:
+                - remove_on_match:
+                    key_matcher:
+                      prefix: x-auth-request-
+                      ignore_case: true
+                - remove_on_match:
+                    key_matcher:
+                      prefix: x-remote-
+                      ignore_case: true

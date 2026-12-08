@@ -31,5 +31,7 @@ data:
         name: OAuth2 Proxy
         config:
           userHeader: X-Auth-Request-Email
-          groupHeader: X-Auth-Request-Groups
+          emailHeader: X-Auth-Request-Email
+          userNameHeader: X-Auth-Request-User
           userIDHeader: X-Auth-Request-User
+          groupHeader: X-Auth-Request-Groups
