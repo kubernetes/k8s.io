@@ -3,4 +3,5 @@ kind: Kustomization
 namespace: istio-system
 resources:
   - auth-policy.yaml
+  - envoy-filter.yaml
   - gateway.yaml
