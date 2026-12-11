@@ -24,9 +24,14 @@ resource "google_service_account" "downloadkubernetes_builder" {
 resource "google_service_account_iam_member" "downloadkubernetes_builder" {
   service_account_id = google_service_account.downloadkubernetes_builder.name
   role               = "roles/iam.serviceAccountUser"
-  member             = "serviceAccount:gcb-builder@k8s-infra-prow-build-trusted.iam.gserviceaccount.com"
+  member             = "serviceAccount:${google_service_account.downloadkubernetes_builder.email}"
 }
 
+resource "google_service_account_iam_member" "downloadkubernetes_builder_workload_identity" {
+  service_account_id = google_service_account.downloadkubernetes_builder.name
+  role               = "roles/iam.workloadIdentityUser"
+  member             = "serviceAccount:k8s-infra-prow-build-trusted.svc.id.goog[test-pods/downloadkubernetes]"
+}
 
 data "google_secret_manager_secret" "fastly_purge_token" {
   project   = module.project.project_id

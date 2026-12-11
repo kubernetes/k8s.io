@@ -57,10 +57,6 @@ module "downloadkubernetes_gcb_bucket" {
     {
       role   = "roles/storage.admin"
       member = "serviceAccount:${google_service_account.downloadkubernetes_builder.email}"
-    },
-    {
-      role   = "roles/storage.admin"
-      member = "serviceAccount:gcb-builder@k8s-infra-prow-build-trusted.iam.gserviceaccount.com"
     }
   ]
 }
