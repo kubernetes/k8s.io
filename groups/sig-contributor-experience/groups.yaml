@@ -284,6 +284,33 @@ groups:
       - spiffxp@gmail.com
       - thockin@google.com
 
+  - email-id: slack-admins@kubernetes.io
+    name: slack-admins
+    description: |-
+      Slack admins. Receives alerts for Slack infra failures.
+    settings:
+      WhoCanPostMessage: "ANYONE_CAN_POST"
+      WhoCanViewGroup: "ALL_MEMBERS_CAN_VIEW"
+      ReconcileMembers: "true"
+    owners:
+      - contributors@kubernetes.io
+    members:
+      - caniszczyk@linuxfoundation.org
+      - killen.bob@gmail.com
+      - ihor@cncf.io
+      - jeef111x@gmail.com
+      - noah@coderanger.net
+      - dylan.graham@gmail.com
+      - gus@inodes.org
+      - manjunath.cse@gmail.com
+      - puja@giantswarm.io
+      - james.munnelly@gmail.com
+      - jberkus@redhat.com
+      - joel.speed@hotmail.co.uk
+      - champbreed1@gmail.com
+      - sean.mcginnis@gmail.com
+      - jorge.castro@gmail.com
+      
   - email-id: zoom-moderators@kubernetes.io
     name: zoom-moderators
     description: |-
