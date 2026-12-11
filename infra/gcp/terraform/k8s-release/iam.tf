@@ -14,6 +14,24 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
+/*
+Ensure audit logging is enabled for Secret Manager.
+*/
+module "audit_log_config" {
+  source  = "terraform-google-modules/iam/google//modules/audit_config"
+  version = "~> 8.2"
+
+  project = module.project.project_id
+
+  audit_log_config = [
+    {
+      service          = "secretmanager.googleapis.com"
+      log_type         = "DATA_READ"
+      exempted_members = []
+    }
+  ]
+}
+
 module "iam" {
   source  = "terraform-google-modules/iam/google//modules/projects_iam"
   version = "~> 8.2"
