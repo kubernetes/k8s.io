@@ -439,22 +439,6 @@ function staging_special_case__k8s_staging_krm_functions() {
   ensure_project_role_binding "${project}" "${principal}" "roles/secretmanager.secretAccessor"
 }
 
-# In order for pull-release-image-* to run on k8s-infra-prow-build,
-# it needs write access to gcr.io/k8s-staging-releng-test. We are
-# wary of what untrusted code is allowed to do, so we don't allow
-# presubmits to run on k8s-infra-prow-build-trusted.
-function staging_special_case__k8s_staging_releng_test() {
-  ensure_staging_gcb_builder_service_account "releng-test" "k8s-infra-prow-build"
-
-  # Ensure CloudBuild jobs can access keyrings on GCP project k8s-releng-prod for decryption
-  local cloudbuild_sa_email="86929635859@cloudbuild.gserviceaccount.com"
-  principal="serviceAccount:${cloudbuild_sa_email}"
-
-  readonly project="k8s-releng-prod"
-  ensure_project_role_binding "${project}" "${principal}" "roles/cloudkms.cryptoKeyDecrypter"
-  ensure_project_role_binding "${project}" "${principal}" "roles/secretmanager.secretAccessor"
-}
-
 # sig-storage has these enabled
 function staging_special_case_services__k8s_staging_sig_storage() {
   echo compute.googleapis.com
