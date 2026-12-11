@@ -1,5 +1,5 @@
 version: 3
-automerge: true
+automerge: false
 autodiscover:
   mode: enabled
 parallel_plan: true

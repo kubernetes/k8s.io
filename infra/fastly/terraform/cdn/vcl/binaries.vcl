@@ -64,8 +64,10 @@ sub vcl_recv {
 %{~ if length(setintersection([for bucket in bucket_configs : bucket.name], ["k8s-release-dev","k8s-staging-kops"])) == 2 ~}
   # Route /ci/kops/* requests to the k8s-staging-kops backend
   if (req.url.path ~ "^/ci/kops/") {
-    # We want to send the request to the root of the bucket
-    set req.url = regsub(req.url, "^/ci/kops", "");
+    # Do NOT strip the /ci/kops prefix from req.url here. req.url is part of
+    # the cache key, so rewriting it before the lookup makes /ci/kops/<path>
+    # share a cache object with /<path> served from the other backends.
+    # The prefix is stripped from bereq.url in vcl_miss/vcl_pass instead.
     set req.backend = F_k8s_staging_kops;
     set req.http.X-Backend-Name = "k8s_staging_kops";
   # Route /ci/* requests to the k8s-release-dev backend
@@ -240,6 +242,7 @@ sub vcl_miss {
 %{ endif ~}
 %{ if contains([for bucket in bucket_configs : bucket.name], "k8s-staging-kops") ~}
     if (req.http.X-Backend-Name == "k8s_staging_kops") {
+      set bereq.url = regsub(bereq.url, "^/ci/kops", "");
       call ${auth_sub_prefix}_k8s_staging_kops;
     }
 %{ endif ~}
@@ -321,6 +324,7 @@ sub vcl_pass {
 %{ endif ~}
 %{ if contains([for bucket in bucket_configs : bucket.name], "k8s-staging-kops") ~}
     if (req.http.X-Backend-Name == "k8s_staging_kops") {
+      set bereq.url = regsub(bereq.url, "^/ci/kops", "");
       call ${auth_sub_prefix}_k8s_staging_kops;
     }
 %{ endif ~}
