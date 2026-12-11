@@ -51,6 +51,11 @@ sub vcl_recv {
   if (req.url.path ~ "^/v[0-9]+\.[0-9]+\.[0-9]+") {
     set req.url = "/release" req.url;
   }
+
+  # Serve the downloadkubernetes page from downloadkubernetes/
+  if (req.url.path ~ "^/(index\.html|favicon\.ico|release_binaries\.json|css/|js/)") {
+    set req.url = "/downloadkubernetes" req.url;
+  }
 %{ endif ~}
 
   #FASTLY recv
