@@ -91,7 +91,7 @@ groups:
     members:
       - michalwozniak@google.com
       - yuki.iwai.tz@gmail.com
-      - gabesaba@google.com
+      - sohank2602@gmail.com
 
   - email-id: k8s-infra-staging-descheduler@kubernetes.io
     name: k8s-infra-staging-descheduler
@@ -160,10 +160,10 @@ groups:
     managers:
       - michalwozniak@google.com
       - yuki.iwai.tz@gmail.com
-      - gabesaba@google.com
+      - sohank2602@gmail.com
     members:
-      - pbundyra@google.com
       - mikhail.bobrovsky@gmail.com
+      - ivan.novakov.dev@gmail.com
       - noreply+testgrid@google.com
 
   - email-id: k8s-infra-staging-cluster-capacity@kubernetes.io
