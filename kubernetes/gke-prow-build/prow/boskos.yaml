@@ -63,7 +63,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: boskos
-        image: gcr.io/k8s-staging-boskos/boskos:v20260819-fdaf2e0
+        image: gcr.io/k8s-staging-boskos/boskos:v20261210-3afc5b1
         args:
         - --config=/etc/config/config
         - --namespace=test-pods
