@@ -137,6 +137,7 @@ restrictions:
       - "^k8s-infra-staging-slack-infra@kubernetes.io$"
       - "^k8s-infra-staging-contributor-site@kubernetes.io$"
       - "^zoom-moderators@kubernetes.io$"
+      - "^slack-admins@kubernetes.io$"
   - path: "sig-etcd/groups.yaml"
     allowedGroups:
       - "@etcd.io$"
