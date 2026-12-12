@@ -2,13 +2,19 @@
 
 approvers:
   - a-hilaly
+  - cheeseandcereal
+  - jakobmoellerdev
+  - jlbutler
+  - Skarlso
+
+reviewers:
+  - michaelhtm
+
+emeritus_approvers:
   - barney-s
   - bridgetkromhout
   - cheftako
   - matthchr
-
-reviewers:
-  - jakobmoellerdev
 
 labels:
   - sig/cloud-provider
