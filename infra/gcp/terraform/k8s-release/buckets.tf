@@ -34,6 +34,33 @@ module "gcb_bucket" {
   }]
 }
 
+module "downloadkubernetes_gcb_bucket" {
+  source  = "terraform-google-modules/cloud-storage/google//modules/simple_bucket"
+  version = "~> 11.1"
+
+  name       = "k8s-release-downloadkubernetes-gcb"
+  project_id = module.project.project_id
+  versioning = false
+  location   = "us"
+
+  lifecycle_rules = [{
+    action = {
+      type = "Delete"
+    }
+    condition = {
+      age        = 60 # 60d
+      with_state = "ANY"
+    }
+  }]
+
+  iam_members = [
+    {
+      role   = "roles/storage.admin"
+      member = "serviceAccount:${google_service_account.downloadkubernetes_builder.email}"
+    }
+  ]
+}
+
 module "mock_bucket" {
   source  = "terraform-google-modules/cloud-storage/google//modules/simple_bucket"
   version = "~> 11.1"
@@ -125,5 +152,17 @@ resource "google_storage_bucket_iam_member" "mock_provenance_builder_writer" {
       "resource.name.startsWith(\"projects/_/buckets/${module.mock_bucket.name}/objects/stage/\")",
       "(resource.name.endsWith(\"/provenance-v2.json\") || resource.name.endsWith(\"/image-provenance-v2.json\") || resource.name.endsWith(\"/final-provenance-v2.json\"))",
     ])
+  }
+}
+
+// Allow the downloadkubernetes build to write the dl.k8s.dev page
+resource "google_storage_bucket_iam_member" "downloadkubernetes_builder_writer" {
+  bucket = module.mock_bucket.name
+  role   = "roles/storage.objectUser"
+  member = "serviceAccount:${google_service_account.downloadkubernetes_builder.email}"
+
+  condition {
+    title      = "downloadkubernetes-page-write"
+    expression = "resource.name.startsWith(\"projects/_/buckets/${module.mock_bucket.name}/objects/downloadkubernetes/\")"
   }
 }

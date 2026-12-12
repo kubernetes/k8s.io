@@ -14,6 +14,24 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
+/*
+Ensure audit logging is enabled for Secret Manager.
+*/
+module "audit_log_config" {
+  source  = "terraform-google-modules/iam/google//modules/audit_config"
+  version = "~> 8.2"
+
+  project = module.project.project_id
+
+  audit_log_config = [
+    {
+      service          = "secretmanager.googleapis.com"
+      log_type         = "DATA_READ"
+      exempted_members = []
+    }
+  ]
+}
+
 module "iam" {
   source  = "terraform-google-modules/iam/google//modules/projects_iam"
   version = "~> 8.2"
@@ -25,6 +43,7 @@ module "iam" {
   bindings = {
     "roles/cloudbuild.builds.editor" = [
       "group:k8s-infra-release-editors@kubernetes.io",
+      "serviceAccount:${google_service_account.downloadkubernetes_builder.email}",
     ]
     # The level 3 signing build in k8s-releng-prod reads the records of the
     # stage builds it signs the provenance of.
