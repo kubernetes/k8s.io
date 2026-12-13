@@ -82,6 +82,10 @@ spec:
             - upodroid
             - xmudrii
             - geewynn
+            - mkumatag
+            - sudharshanibm
+            - prajyot-parab
+            - rajalakshmi-girish
 ---
 apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
