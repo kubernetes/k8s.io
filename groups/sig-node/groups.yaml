@@ -1,5 +1,4 @@
 groups:
-
   #
   # Mailing lists
   #
@@ -115,7 +114,6 @@ groups:
       - timallclair@gmail.com
       - thockin@google.com
       - prow-build@k8s-infra-prow-build.iam.gserviceaccount.com
-      - pr-kubekins@kubernetes-jenkins-pull.iam.gserviceaccount.com
 
   - email-id: k8s-infra-staging-kmm@kubernetes.io
     name: k8s-infra-staging-kmm
@@ -264,7 +262,6 @@ groups:
   # infrastructure owned or managed by this SIG. A high level of trust is
   # required for membership in these groups.
   #
-
 
   # RBAC groups:
   # - grant access to the `namespace-user` role for a single namespace on the `aaa` cluster
