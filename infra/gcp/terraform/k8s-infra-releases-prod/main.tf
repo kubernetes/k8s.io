@@ -89,3 +89,15 @@ resource "google_storage_bucket_iam_member" "provenance_builder_writer" {
     ])
   }
 }
+
+// Allow the downloadkubernetes build to write the dl.k8s.io page
+resource "google_storage_bucket_iam_member" "downloadkubernetes_builder_writer" {
+  bucket = module.release_bucket.name
+  role   = "roles/storage.objectUser"
+  member = "serviceAccount:downloadkubernetes-builder@k8s-release.iam.gserviceaccount.com"
+
+  condition {
+    title      = "downloadkubernetes-page-write"
+    expression = "resource.name.startsWith(\"projects/_/buckets/${module.release_bucket.name}/objects/downloadkubernetes/\")"
+  }
+}
