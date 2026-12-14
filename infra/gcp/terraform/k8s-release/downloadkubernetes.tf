@@ -24,11 +24,18 @@ resource "google_service_account" "downloadkubernetes_builder" {
 resource "google_service_account_iam_member" "downloadkubernetes_builder" {
   service_account_id = google_service_account.downloadkubernetes_builder.name
   role               = "roles/iam.serviceAccountUser"
-  member             = "serviceAccount:${google_service_account.downloadkubernetes_builder.email}"
+  member             = "serviceAccount:${google_service_account.downloadkubernetes_submitter.email}"
 }
 
-resource "google_service_account_iam_member" "downloadkubernetes_builder_workload_identity" {
-  service_account_id = google_service_account.downloadkubernetes_builder.name
+// Submits the downloadkubernetes build from the downloadkubernetes Prow jobs
+resource "google_service_account" "downloadkubernetes_submitter" {
+  project      = module.project.project_id
+  account_id   = "downloadkubernetes-submitter"
+  display_name = "downloadkubernetes Submitter"
+}
+
+resource "google_service_account_iam_member" "downloadkubernetes_submitter_workload_identity" {
+  service_account_id = google_service_account.downloadkubernetes_submitter.name
   role               = "roles/iam.workloadIdentityUser"
   member             = "serviceAccount:k8s-infra-prow-build-trusted.svc.id.goog[test-pods/downloadkubernetes]"
 }

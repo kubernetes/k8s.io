@@ -43,7 +43,7 @@ module "iam" {
   bindings = {
     "roles/cloudbuild.builds.editor" = [
       "group:k8s-infra-release-editors@kubernetes.io",
-      "serviceAccount:${google_service_account.downloadkubernetes_builder.email}",
+      "serviceAccount:${google_service_account.downloadkubernetes_submitter.email}",
     ]
     # The level 3 signing build in k8s-releng-prod reads the records of the
     # stage builds it signs the provenance of.
