@@ -39,6 +39,7 @@ groups:
       - ameukam@gmail.com
       - chacman@microsoft.com
       - cy@borg.dev
+      - maali@gitlab.com
       - dylandcpage@gmail.com
       - mudrinic.mare@gmail.com
 
@@ -294,7 +295,6 @@ groups:
     settings:
       ReconcileMembers: "true"
     members:
-      - cy@borg.dev
       - ekainugodwin@gmail.com
       - ihor@cncf.io
       - jeefy@cncf.io
