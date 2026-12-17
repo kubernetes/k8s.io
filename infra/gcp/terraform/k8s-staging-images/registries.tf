@@ -56,6 +56,7 @@ locals {
     kubespray                       = "group:k8s-infra-staging-kubespray@kubernetes.io"
     kubetest2                       = "group:k8s-infra-staging-kubetest2@kubernetes.io"
     kueue                           = "group:k8s-infra-staging-kueue@kubernetes.io"
+    kueue-addons                    = "group:k8s-infra-staging-kueue-addons@kubernetes.io"
     lws                             = "group:k8s-infra-staging-lws@kubernetes.io"
     maintainer-tools                = "group:k8s-infra-staging-maintainer-tools@kubernetes.io"
     mcp-lifecycle-operator          = "group:k8s-infra-staging-mcp-lifecycle-op@kubernetes.io"
