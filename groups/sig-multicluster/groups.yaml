@@ -6,6 +6,7 @@ groups:
     owners:
       - jeremyot@google.com
       - me@lauralorenz.dev
+      - okinakahiro@gmail.com
       - skitt@redhat.com
     settings:
       AllowWebPosting: "true"
@@ -22,6 +23,7 @@ groups:
     owners:
       - jeremyot@google.com
       - me@lauralorenz.dev
+      - okinakahiro@gmail.com
       - skitt@redhat.com
     settings:
       WhoCanJoin: "ANYONE_CAN_JOIN"
