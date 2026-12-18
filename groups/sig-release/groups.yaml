@@ -207,14 +207,13 @@ groups:
       - adolfo.garcia@uservers.net
       - ctadeu@gmail.com
       - gveronicalg@gmail.com
-      - jeremy.r.rickard@gmail.com
       - k8s@auggie.dev
+      - kat.cosgrove@gmail.com
       - saschagrunert@gmail.com
     members:
       - agustina.barbetta@gmail.com # v1.38 Release Lead Shadow
       - arshsharma461@gmail.com # v1.37 Communications Lead
       - fsmunoz@gmail.com # Subproject owner
-      - kat.cosgrove@gmail.com # Subproject owner
       - muhammad.adil.ghaffar@est.tech # v1.38 Release Lead Shadow
       - prajyotparab19@gmail.com # v1.38 Release Lead Shadow
       - rayandas91@gmail.com # v1.38 Release Lead Shadow
@@ -233,10 +232,11 @@ groups:
       - adolfo.garcia@uservers.net
       - ctadeu@gmail.com
       - gveronicalg@gmail.com
-      - jeremy.r.rickard@gmail.com
       - k8s@auggie.dev
+      - kat.cosgrove@gmail.com
       - saschagrunert@gmail.com
     members:
+      - jeremy.r.rickard@gmail.com # Release Manager
       - mudrinic.mare@gmail.com
       - pal.nabarun95@gmail.com
       - saugustus2@bloomberg.net
@@ -254,8 +254,8 @@ groups:
       - adolfo.garcia@uservers.net
       - ctadeu@gmail.com
       - gveronicalg@gmail.com
-      - jeremy.r.rickard@gmail.com
       - k8s@auggie.dev
+      - kat.cosgrove@gmail.com
       - saschagrunert@gmail.com
     members:
       - release-managers-private@kubernetes.io
@@ -267,7 +267,6 @@ groups:
       - gmccloskey@google.com
       - jameswangel@gmail.com
       - joseph.r.sandoval@gmail.com
-      - kat.cosgrove@gmail.com # Subproject owner
       - mudrinic.mare@gmail.com
       - muhammad.adil.ghaffar@est.tech # v1.38 Release Lead Shadow
       - prajyotparab19@gmail.com # v1.38 Release Lead Shadow
@@ -300,7 +299,6 @@ groups:
       - adolfo.garcia@uservers.net
       - ctadeu@gmail.com
       - gveronicalg@gmail.com
-      - jeremy.r.rickard@gmail.com
       - k8s@auggie.dev
       - kat.cosgrove@gmail.com
       - mudrinic.mare@gmail.com
@@ -314,8 +312,8 @@ groups:
       - adolfo.garcia@uservers.net
       - ctadeu@gmail.com
       - gveronicalg@gmail.com
-      - jeremy.r.rickard@gmail.com
       - k8s@auggie.dev
+      - kat.cosgrove@gmail.com
       - saschagrunert@gmail.com
     settings:
       WhoCanJoin: "ANYONE_CAN_JOIN"
@@ -341,13 +339,12 @@ groups:
       - adolfo.garcia@uservers.net
       - ctadeu@gmail.com
       - gveronicalg@gmail.com
-      - jeremy.r.rickard@gmail.com
       - k8s@auggie.dev
+      - kat.cosgrove@gmail.com
       - saschagrunert@gmail.com
     managers:
       - agustina.barbetta@gmail.com # v1.38 Release Lead Shadow
       - fsmunoz@gmail.com # Subproject owner
-      - kat.cosgrove@gmail.com # Subproject owner
       - muhammad.adil.ghaffar@est.tech # v1.38 Release Lead Shadow
       - prajyotparab19@gmail.com # v1.38 Release Lead Shadow
       - rayandas91@gmail.com # v1.38 Release Lead Shadow
@@ -392,12 +389,11 @@ groups:
       - adolfo.garcia@uservers.net
       - ctadeu@gmail.com
       - gveronicalg@gmail.com
-      - jeremy.r.rickard@gmail.com
       - k8s@auggie.dev
+      - kat.cosgrove@gmail.com
       - saschagrunert@gmail.com
     managers:
       - fsmunoz@gmail.com # Subproject owner
-      - kat.cosgrove@gmail.com # Subproject owner
       - sreeramvenkitesh@gmail.com # v1.38 Release Lead
     members:
       - Aaron.braundmeier@gmail.com # v1.38 Release Comms Shadow
@@ -484,15 +480,14 @@ groups:
       - adolfo.garcia@uservers.net
       - ctadeu@gmail.com
       - gveronicalg@gmail.com
-      - jeremy.r.rickard@gmail.com
       - k8s@auggie.dev
+      - kat.cosgrove@gmail.com
       - saschagrunert@gmail.com
     members:
       - agustina.barbetta@gmail.com # v1.38 Release Lead Shadow
       - dhanisha.6@gmail.com # v1.38 Enhancements Shadow
       - fsmunoz@gmail.com # Subproject owner
       - karimzakzouk@outlook.com # v1.38 Enhancements Shadow
-      - kat.cosgrove@gmail.com # Subproject owner
       - lauri.d.apple@gmail.com # v1.38 Enhancements Shadow
       - muhammad.adil.ghaffar@est.tech # v1.38 Release Lead Shadow
       - prajyotparab19@gmail.com # v1.38 Release Lead Shadow
