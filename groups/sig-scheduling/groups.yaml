@@ -93,6 +93,19 @@ groups:
       - yuki.iwai.tz@gmail.com
       - sohank2602@gmail.com
 
+  - email-id: k8s-infra-staging-kueue-addons@kubernetes.io
+    name: k8s-infra-staging-kueue-addons
+    description: |-
+      ACL for staging kueue-addons
+    settings:
+      ReconcileMembers: "true"
+    members:
+      - jakubskiba@google.com
+      - michalwozniak@google.com
+      - mikhail.bobrovsky@gmail.com
+      - sohank2602@gmail.com
+      - yuki.iwai.tz@gmail.com
+
   - email-id: k8s-infra-staging-descheduler@kubernetes.io
     name: k8s-infra-staging-descheduler
     description: |-
