@@ -511,6 +511,7 @@ groups:
     members:
       - ihor@cncf.io
       - sig-k8s-infra-leads@kubernetes.io
+      - hahmadzai@linuxfoundation.org
 
   - email-id: k8s-infra-public-pii@kubernetes.io
     name: k8s-infra-public-pii
