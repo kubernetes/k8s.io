@@ -317,6 +317,7 @@ func TestHardcodedGroupsForParanoia(t *testing.T) {
 	groups := map[string][]string{
 		"k8s-infra-gcp-org-admins@kubernetes.io": {
 			"ihor@cncf.io",
+			"hahmadzai@linuxfoundation.org",
 			"sig-k8s-infra-leads@kubernetes.io",
 		},
 		"k8s-infra-group-admins@kubernetes.io": {

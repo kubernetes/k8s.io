@@ -59,6 +59,9 @@ locals {
     "aws-billing-readonly" = [
       "AWSBillingReadOnlyAccess",
     ]
+    "lf-staff" = [
+      "AdministratorAccess"
+    ]
   }
   group_assignments = merge([
     for group_name, permission_sets in local.permissions_map : {
