@@ -1,0 +1,40 @@
+# Unit tests for ../rules/alerts.yaml, run by hack/verify-prometheus-rules.sh.
+rule_files:
+  - ../rules/alerts.yaml
+
+evaluation_interval: 1m
+
+tests:
+  # NodeStatusNotReady: fires only after the node has been NotReady for 15m.
+  - interval: 1m
+    input_series:
+      - series: 'kube_node_status_condition{condition="Ready",status="false",node="n1",cluster="c1"}'
+        values: '0 0 1x30'
+      - series: 'kube_node_status_condition{condition="Ready",status="true",node="n2",cluster="c1"}'
+        values: '1x32'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: NodeStatusNotReady
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: NodeStatusNotReady
+        exp_alerts:
+          - exp_labels: {severity: critical, resource: n1, condition: Ready, status: "false", node: n1, cluster: c1}
+            exp_annotations: {summary: NodeStatusNotReady, description: "Node n1 in c1 is not ready"}
+
+  # ClusterNotSendingMetrics: c1 stops reporting at 30m, c2 keeps reporting.
+  - interval: 1m
+    input_series:
+      - series: 'up{job="kube-state-metrics",cluster="c1"}'
+        values: '1x30 _x30'
+      - series: 'up{job="kube-state-metrics",cluster="c2"}'
+        values: '1x60'
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: ClusterNotSendingMetrics
+        exp_alerts: []
+      - eval_time: 50m
+        alertname: ClusterNotSendingMetrics
+        exp_alerts:
+          - exp_labels: {severity: critical, resource: c1, cluster: c1}
+            exp_annotations: {summary: ClusterNotSendingMetrics, description: "Cluster c1 has not sent metrics to Mimir for 10 minutes"}
