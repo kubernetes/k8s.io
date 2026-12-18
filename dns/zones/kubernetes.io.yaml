@@ -62,7 +62,7 @@ www:
 # Main docs site is a redirect (@chenopis)
 docs:
   type: CNAME
-  value: docs.k8s.io.
+  value: docs.k8s.io
 # All docs subdomains get sent to netlify (@chenopis)
 '*.docs':
   type: CNAME

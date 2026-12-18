@@ -34,8 +34,10 @@ module "iam" {
     "roles/dns.admin" = [
       "group:k8s-infra-dns-admins@kubernetes.io",
       "principal://iam.googleapis.com/projects/16065310909/locations/global/workloadIdentityPools/k8s-infra-prow.svc.id.goog/subject/ns/cert-manager/sa/cert-manager",
-      "serviceAccount:dns-pusher@kubernetes-public.iam.gserviceaccount.com",
-      "serviceAccount:k8s-infra-dns-updater@kubernetes-public.iam.gserviceaccount.com"
+      "principal://iam.googleapis.com/projects/180382678033/locations/global/workloadIdentityPools/k8s-infra-prow-trusted.svc.id.goog/subject/ns/test-pods/sa/dns-updater",
+    ]
+    "roles/dns.reader" = [
+      "principal://iam.googleapis.com/projects/773781448124/locations/global/workloadIdentityPools/k8s-infra-prow-build.svc.id.goog/subject/ns/test-pods/sa/dns-reader",
     ]
     "roles/bigquery.admin" = [
       "serviceAccount:datadog@k8s-infra-seed.iam.gserviceaccount.com"

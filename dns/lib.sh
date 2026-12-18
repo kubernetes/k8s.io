@@ -14,76 +14,43 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Some zones have multiple files that need to be joined
+# Validates the octodns config and zone files without Google Cloud credentials,
+# by dropping the gcp provider (and the targets that use it) from the config.
 # Args:
-#   $1: path where processed zone configs will be placed
-#   $2,...: zones which configs to precook
-precook_zone_configs() {
-    if (( $# < 2)); then
-        echo -n "precook_zone_configs(path, ...zone): function" >&2 
-        echo    " expects at least 2 arguments" >&2
+#   $1: path to the octodns config file
+validate_config() {
+    if (( $# != 1 )); then
+        echo "validate_config(config_path): function expects 1 argument" >&2
         exit 1
     fi
 
-    local path="${1}"; shift
-    local zones=("$@")
+    local config_path="${1}"
+    local project_dir
+    project_dir="$(dirname "${BASH_SOURCE[0]}")"
+    local tmp_config
+    tmp_config="$(mktemp /tmp/octodns.XXXXXX)"
+    local rc=0
 
-    for z in "${zones[@]}"; do
-        # Every zone should have 1 file $z.yaml or N files $z._*.yaml.
-        # $z already ends in a period.
-        cat "zone-configs/${z}"yaml "zone-configs/${z}"_*.yaml \
-            > "${path}/${z}yaml" 2>/dev/null
-        if [ ! -s "${path}/${z}yaml" ]; then
-            echo "${path}/${z}yaml appears to be empty after pre-processing!"
-            exit 1
-        fi
-    done
-}
+    uv run --project "${project_dir}" python - \
+        "${config_path}" "${tmp_config}" <<'PY' || rc=$?
+import sys
+import yaml
 
-# Change providers.config.directory in octodns config file to the directory
-# of processed zone-configs as it's the place where processed zone configs
-# will be held
-# Args:
-#   $1: path to octodns-config.yaml file which will be used as a template
-#   $2: path to processed (precooked) zone config files
-#   $3: path where to put processed octodns config file
-precook_octodns_config() {
-    if (( $# != 3)); then
-        echo -n "precook_octodns_config(input_config_path," >&2 
-        echo -n " zone_configs_path, output_config_path): function" >&2 
-        echo    " expects 3 arguments" >&2
-        exit 1
+src, dst = sys.argv[1:]
+with open(src) as f:
+    cfg = yaml.safe_load(f)
+cfg["providers"].pop("gcp", None)
+for zone in cfg["zones"].values():
+    zone["targets"] = [t for t in zone.get("targets", []) if t != "gcp"]
+with open(dst, "w") as f:
+    yaml.safe_dump(cfg, f)
+PY
+
+    if (( rc == 0 )); then
+        uv run --project "${project_dir}" octodns-validate \
+            --config-file="${tmp_config}" || rc=$?
     fi
 
-    local input_config_path="${1}"
-    local zone_configs_path="${2}"
-    local output_config_path="${3}"
-
-    sed "s|directory:.*$|directory: ${zone_configs_path}|" \
-        < "${input_config_path}" \
-        > "${output_config_path}"
-}
-
-precook_octodns_config_validate() {
-    if (( $# != 3)); then
-        echo -n "precook_octodns_config_validate(input_config_path," >&2
-        echo -n " zone_configs_path, output_config_path): function" >&2
-        echo    " expects 3 arguments" >&2
-        exit 1
-    fi
-
-    local input_config_path="${1}"
-    local zone_configs_path="${2}"
-    local output_config_path="${3}"
-
-    YQ_PATH=$(which yq)
-    if [ ! "${YQ_PATH}" ]; then
-        echo "'yq' not found, please install 'yq' first, you can install from https://github.com/mikefarah/yq"
-        echo ""
-        exit 1
-    fi
-
-    ${YQ_PATH} eval 'del(.providers.gcp)' "${input_config_path}" | \
-    sed "s|directory:.*$|directory: ${zone_configs_path}|" \
-        > "${output_config_path}"
+    rm -f "${tmp_config}"
+    return "${rc}"
 }

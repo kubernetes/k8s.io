@@ -6,7 +6,6 @@ Zones we manage:
   - kubernetes.io
   - k8s.io
   - x-k8s.io
-  - k8s-e2e.com
   - kubernetes.dev
   - k8s.dev
   - etcd.io
@@ -95,58 +94,45 @@ update has been applied, the DNS administrator closes the issue.
 
 ## How to update manually
 
-We use [OctoDNS](https://github.com/github/octodns) to manage the live config.
-
-### Docker image
-
-From this repo:
-
-```
-make build
-```
+We use [OctoDNS](https://github.com/octodns/octodns) to manage the live config.
+Python dependencies are managed with [uv](https://docs.astral.sh/uv/) and
+pinned in `pyproject.toml` and `uv.lock`.
 
 ### Running as yourself
 
-If you want to run it as yourself, using your own Google Cloud credentials:
+If you want to run it as yourself, using your own Google Cloud credentials
+(`gcloud auth application-default login`):
 
 ```
-# Check all zones to ensure they are up to date:
-make check
+# Validate the zone configs (no credentials needed):
+uv run --locked octodns-validate --config-file octodns-config.yaml
+# Show what would change, without applying it (requires readonly credentials):
+uv run --locked octodns-sync --config-file octodns-config.yaml
 # Push all zones:
-make push
+uv run --locked octodns-sync --config-file octodns-config.yaml --doit
 ```
 
 ### Running automated
 
-To run it automated (with GCP service account creds), get the JSON for the
-service account, edit octodns-config.yaml and un-comment the `credentials_file`.
+To run it automated (with GCP service account creds), point
+`GOOGLE_APPLICATION_CREDENTIALS` at the JSON for the service account, or edit
+`octodns-config.yaml` and un-comment the `credentials_file`, then run
+`./push.sh` from this directory.
+
+### Upgrading dependencies
 
 ```
-# Assumes to be running in a checked-out git repo directory, and in the same
-# subdirectory as this file.
-docker run -ti \
-    -v `pwd`/zone-configs:/octodns/config \
-    -v `pwd`/octodns-dns-admin-creds.json:/octodns/creds/gcp.json \
-    -v `pwd`/octodns-config.yaml:/octodns/config.yaml \
-    ${USER}/octodns \
-    octodns-sync \
-        --config-file=/octodns/config.yaml \
-        --log-stream-stdout \
-        --debug \
-        --doit # leave this off if you want to do a dry-run
+uv lock --upgrade
 ```
 
 ## How to add a new domain
 
 1. If the domain has existing records, be sure to acquire a copy of the existing zone.
-1. Modify the `dns/octodns-config.yaml` file to include the new domain, including the canary subdomain.
-1. In the "Cloud DNS" panel of the `kubernetes-public` project, create two zones: one for the actual domain, and one for the canary subdomain.
-1. Create the zone files in the `dns/zone-configs` directory:
-  1. The $domain._0_base.yaml file should contain all the records for the domain, *except* the NS and SOA records.
-  1. The $domain._1_canary.yaml file should contain the NS records for the canary subdomain only, as provided by Google.
-  1. The canary.$domain.yaml file should be a symlink to the $domain._0_base.yaml file
-1. Update the prod zones lists in both the `dns/Makefile` and `dns/push.sh` files.
-1. Once merged, the domain should now be managed. The first run may fail due to propagation delays, but subsequent runs should succeed.
+1. Modify the `dns/octodns-config.yaml` file to include the new domain.
+1. In the "Cloud DNS" panel of the `kubernetes-public` project, create a zone for the domain.
+1. Create the zone file `dns/zones/$domain.yaml`. It should contain all the
+   records for the domain, *except* the SOA record and the apex NS records.
+1. Once merged, the domain should now be managed.
 1. After the records are verified as being pushed to the zones in the `kubernetes-public` project, the nameservers can be updated with the registrar (typically LF IT).
 
 ## TODO
