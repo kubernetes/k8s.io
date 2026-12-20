@@ -171,7 +171,7 @@ resource "google_compute_backend_service" "default" {
 
   log_config {
     enable      = true
-    sample_rate = 1.0
+    sample_rate = 0.01
   }
 
   load_balancing_scheme = "EXTERNAL_MANAGED"
