@@ -26,18 +26,18 @@ FROM debian:trixie
 # latest at the time, and package-based installs from debian-maintained repos
 # are not pinned to a specific version
 
-ARG CONFTEST_VERSION=0.69.0
-ARG GCLOUD_VERSION=584.0.0
-ARG GH_VERSION=2.101.0
-ARG GO_VERSION=1.27.0
-ARG JQ_VERSION=1.8.1
+ARG CONFTEST_VERSION=0.71.1
+ARG GCLOUD_VERSION=596.0.1
+ARG GH_VERSION=2.108.0
+ARG GO_VERSION=1.27.5
+ARG JQ_VERSION=1.8.2
 # K8S_VERSION should be within +/- 1 minor version of our clusters
 # ref: https://kubernetes.io/releases/version-skew-policy/#kubectl
-ARG K8S_VERSION=1.36.4
-ARG OPA_VERSION=1.20.1
-ARG SHELLCHECK_VERSION=0.10.0
-ARG TFSWITCH_VERSION=1.18.0
-ARG RCLONE_VERSION=1.75.0
+ARG K8S_VERSION=1.38.0
+ARG OPA_VERSION=1.23.3
+ARG SHELLCHECK_VERSION=0.12.0
+ARG TFSWITCH_VERSION=1.22.0
+ARG RCLONE_VERSION=1.76.1
 
 # build everything in /build
 WORKDIR /build
@@ -132,9 +132,9 @@ RUN set -o errexit nounset pipefail \
     && tar xf tarball.tar.gz -C /usr/local/bin tfswitch \
     && rm tarball.tar.gz \
     && echo "Installing terraform ..." \
-    && tfswitch --latest-stable=1.3 \
-    && tfswitch --latest-stable=1.4 \
-    && tfswitch --latest-stable=1.5 \
+    && tfswitch --latest-stable=1.10 \
+    && tfswitch --latest-stable=1.12 \
+    && tfswitch --latest-stable=1.14 \
     && echo "Installing pr-creator" \
     && git clone --depth 1 https://github.com/kubernetes/test-infra \
     && pushd ./test-infra \
@@ -147,7 +147,7 @@ RUN set -o errexit nounset pipefail \
     && conftest --version           | tee conftest-version.txt \
     && curl --version               | tee curl-version.txt \
     && gcloud info                  | tee gcloud-info.txt \
-    $$ git --version                | tee git-version.txt \
+    && git --version                | tee git-version.txt \
     && gh --version                 | tee gh-version.txt \
     && go version                   | tee go-version.txt \
     && gsutil --version             | tee gsutil-version.txt \

@@ -13,9 +13,9 @@
 # limitations under the License.
 
 # libs
-ruamel.yaml==0.17.7
+ruamel.yaml==0.19.1
 
 # tools
 awscli==1.*
 yamllint==1.18.0
-yq==2.14.0
+yq==4.4.5

@@ -2,12 +2,12 @@
 
 Intended to hold all dependencies needed to build, test and run all tools used by sig-k8s-infra. With sufficient credentials mounted in, should be capable of running those tools to test and deploy all kubernetes project infrastructure managed by sig-k8s-infra.
 
-One goal is to use this image for all of of our CI jobs, and make it easy to run locally to verify CI job changes prior to deployment.
+One goal is to use this image for all of our CI jobs, and make it easy to run locally to verify CI job changes prior to deployment.
 
 ## contents
 
 - base:
-  - debian as provided by `debian:bullseye`
+  - debian as provided by `debian:trixie`
 - directories:
   - `/build` contains "info" or "version" output for each of the included tools/languages
   - `/workspace` default working directory for `run` commands
@@ -23,6 +23,7 @@ One goal is to use this image for all of of our CI jobs, and make it easy to run
     - `bq`
     - `gcloud alpha`
     - `gcloud beta`
+    - `gke-gcloud-auth-plugin`
     - `gsutil`
   - `git`
   - `gh`
@@ -34,9 +35,9 @@ One goal is to use this image for all of of our CI jobs, and make it easy to run
   - `pr-creator` (from kubernetes/test-infra)
   - `rclone`
   - `shellcheck`
-  - `terraform` (via `tfswitch`)
+  - `terraform` (`1.10`, `1.12`, `1.14` via `tfswitch`)
   - `tfswitch`
-  - `yamlint`
+  - `yamllint`
   - `yq`
 
 ## usage
@@ -49,9 +50,9 @@ make build
 make run WHAT="hack/verify-boilerplate.sh"
 ```
 
-Example: use Google Cloud Build in `my-project` with staging bucket `gs://my-bucket` to build/push `gcr.io/my-repo/k8s-infra:v{date}-{sha}`:
+Example: use Google Cloud Build in `my-project` with staging bucket `gs://my-bucket` to build/push `gcr.io/my-project/k8s-infra:v{date}-{sha}`:
 
 ```sh
-export PROJECT_ID=`my-project` GCB_BUCKET=`my-bucket` REPO=`gcr.io/my-repo`
+export PROJECT_ID=my-project GCB_BUCKET=gs://my-bucket
 make cloudbuild
 ```
