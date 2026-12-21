@@ -2,13 +2,12 @@
 providers:
   config:
     class: octodns.provider.yaml.YamlProvider
-    directory: ./zone-configs
+    directory: ./zones
     enforce_order: false
     default_ttl: 3600
   gcp:
     class: octodns_googlecloud.GoogleCloudProvider
     project: kubernetes-public
-    #credentials_file: '/octodns/creds/gcp.json'
 
 zones:
   kubernetes.io.:
@@ -17,11 +16,6 @@ zones:
     targets:
       - gcp
   k8s.io.:
-    sources:
-      - config
-    targets:
-      - gcp
-  k8s-e2e.com.:
     sources:
       - config
     targets:

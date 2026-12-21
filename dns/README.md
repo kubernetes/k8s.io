@@ -6,7 +6,6 @@ Zones we manage:
   - kubernetes.io
   - k8s.io
   - x-k8s.io
-  - k8s-e2e.com
   - kubernetes.dev
   - k8s.dev
   - etcd.io
@@ -105,20 +104,20 @@ If you want to run it as yourself, using your own Google Cloud credentials
 (`gcloud auth application-default login`):
 
 ```
-# Validate the zone configs (no credentials needed):
-make validate-config
-# Show what would change, without applying it:
-make dry-run
+# Validate the zone configs. The gcp provider sets up its client on start, so
+# this needs Application Default Credentials, but no permissions:
+uv run --locked octodns-validate --config-file octodns-config.yaml
+# Show what would change, without applying it (requires readonly credentials):
+uv run --locked octodns-sync --config-file octodns-config.yaml
 # Push all zones:
-make push
+uv run --locked octodns-sync --config-file octodns-config.yaml --doit
 ```
 
 ### Running automated
 
-To run it automated (with GCP service account creds), point
-`GOOGLE_APPLICATION_CREDENTIALS` at the JSON for the service account, or edit
-`octodns-config.yaml` and un-comment the `credentials_file`, then run
-`./push.sh` from this directory.
+```
+uv run --locked octodns-sync --config-file octodns-config.yaml --doit
+```
 
 ### Upgrading dependencies
 
@@ -131,10 +130,8 @@ uv lock --upgrade
 1. If the domain has existing records, be sure to acquire a copy of the existing zone.
 1. Modify the `dns/octodns-config.yaml` file to include the new domain.
 1. In the "Cloud DNS" panel of the `kubernetes-public` project, create a zone for the domain.
-1. Create the zone files in the `dns/zone-configs` directory. The
-   `$domain._0_base.yaml` file should contain all the records for the domain,
-   *except* the SOA record and the apex NS records.
-1. Update the zones lists in both the `dns/Makefile` and `dns/push.sh` files.
+1. Create the zone file `dns/zones/$domain.yaml`. It should contain all the
+   records for the domain, *except* the SOA record and the apex NS records.
 1. Once merged, the domain should now be managed.
 1. After the records are verified as being pushed to the zones in the `kubernetes-public` project, the nameservers can be updated with the registrar (typically LF IT).
 

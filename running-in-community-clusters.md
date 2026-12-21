@@ -105,7 +105,7 @@ explicitly.
 ### DNS
 
 If you are exposing a public IP, you probably want DNS for it.  You can send a
-PR against [the DNS config](/dns/zone-configs/) to add or update your name.
+PR against [the DNS config](/dns/zones/) to add or update your name.
 
 ### TLS
 
