@@ -55,7 +55,7 @@ for ((i=0; i<num_images; i++)); do
         --sort-by="tags" \
         --filter="${tag_filter}" \
         | while read -r digest tag; do
-    if echo "$tag" | grep -q v999; then
+    if grep -q v999 <<<"$tag"; then
       # Skip experimental releases (v999.x)
       continue
     fi

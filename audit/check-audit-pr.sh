@@ -68,7 +68,7 @@ function list_files() {
 function commit_if_changes() {
     local msg="${1}"
     # mask SIGPIPE exit status from git-status if grep -q finds a match early
-    if (git status --porcelain; true) | grep -q '^[AM]'; then
+    if grep -q '^[AM]' < <(git status --porcelain; true); then
         git commit -m "${msg}"
     fi
 }
@@ -202,7 +202,7 @@ EOF
             retention=$(<"${retention_file}" grep Duration | cut -d: -f2)
             if { { [[ "${project}" == "k8s-conform" ]] && [[ "${bucket}" =~ ^k8s-conform- ]]; } \
                 || { [[ "${project}" == "k8s-artifacts-prod" ]] && [[ "${bucket}" =~ ^k8s-artifacts- ]]; } \
-                || { (echo "${project}" | grep -qE "${PROD_PROJECT_REGEX}") && [[ "${bucket}" = "${project}" ]]; }; } \
+                || { grep -qE "${PROD_PROJECT_REGEX}" <<<"${project}" && [[ "${bucket}" = "${project}" ]]; }; } \
                 && [ "${retention}" != "10 Year(s)" ]; then
                 echo "PASS: ${project} bucket ${bucket} change has expected retention ${retention}"; git add "${retention_file}"
             elif [[ "${project}" =~ ^k8s-staging ]] \

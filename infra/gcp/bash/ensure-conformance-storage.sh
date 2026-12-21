@@ -141,7 +141,7 @@ for OFFERING; do
     # The service account that can write to the GCS bucket
     SERVICE_ACCOUNT_NAME="service-${OFFERING}"
 
-    if ! (printf '%s\n' "${CONFORMANCE_OFFERINGS[@]}" | grep -q "^${OFFERING}$"); then
+    if ! grep -q "^${OFFERING}$" <<<"$(printf '%s\n' "${CONFORMANCE_OFFERINGS[@]}")"; then
       color 2 "Skipping unrecognized conformance offering: ${OFFERING}"
       continue
     fi

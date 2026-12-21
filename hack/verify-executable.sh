@@ -64,7 +64,7 @@ for file in "${files[@]}"; do
     fi
     expected=true
     should="SHOULD"
-    if echo "${file}" | grep -qE "${noexec_regex}"; then
+    if grep -qE "${noexec_regex}" <<<"${file}"; then
         expected=false
         should="should NOT"
     fi
