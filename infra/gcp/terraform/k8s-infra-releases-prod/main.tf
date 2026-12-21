@@ -67,6 +67,11 @@ module "release_bucket" {
       // The level 3 signing build reads the staged files.
       role   = "roles/storage.objectViewer"
       member = "serviceAccount:krel-provenance-builder@k8s-releng-prod.iam.gserviceaccount.com"
+    },
+    {
+      // The downloadkubernetes build lists the bucket when uploading the page.
+      role   = "roles/storage.legacyBucketReader"
+      member = "serviceAccount:downloadkubernetes-builder@k8s-release.iam.gserviceaccount.com"
     }
   ]
 }
