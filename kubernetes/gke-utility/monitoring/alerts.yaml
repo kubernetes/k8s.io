@@ -50,4 +50,5 @@ spec:
       channel: '#k8s-infra-alerts'
       sendResolved: true
       title: ":warning: {{ .CommonLabels.alertname }}"
+      titleLink: "https://monitoring.prow.k8s.io/alerting/Mimir/{{ .CommonLabels.alertname }}/find"
       text: "{{ range .Alerts }}{{ .Annotations.description }}\n{{ end }}"

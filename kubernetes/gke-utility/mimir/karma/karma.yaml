@@ -1,0 +1,6 @@
+alertmanager:
+  servers:
+    - name: prow
+      uri: http://monitoring-kube-prometheus-alertmanager.monitoring.svc:9093
+      external_uri: https://monitoring.prow.k8s.io/alerting/groups
+      readonly: true
