@@ -4,6 +4,9 @@ namespace: mimir
 resources:
   - external-secrets.yaml
   - httproute.yaml
+  - karma/deployment.yaml
+  - karma/service.yaml
+  - karma/httproute.yaml
 
 configMapGenerator:
   - name: mimir-rules-prow
@@ -12,3 +15,6 @@ configMapGenerator:
       - rules/prow.yaml
     options:
       disableNameSuffixHash: true
+  - name: karma
+    files:
+      - karma/karma.yaml
