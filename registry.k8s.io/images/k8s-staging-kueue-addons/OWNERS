@@ -1,0 +1,12 @@
+# See the OWNERS docs at https://go.k8s.io/owners
+
+approvers:
+- tenzen-y
+- mimowo
+- mbobrovskyi
+- Singularity23x0
+- sohankunkerkar
+- j-skiba
+
+labels:
+- sig/scheduling
