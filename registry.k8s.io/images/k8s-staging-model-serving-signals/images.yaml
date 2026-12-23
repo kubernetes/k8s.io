@@ -1,3 +1,4 @@
 - name: metrics-exporter
   dmap:
     "sha256:b07ed68457937dedca2da5fc48aa97d62166d211faefebe5ad40272785b737da": ["v0.0.0"]
+    "sha256:af7f013df0655800990fc46cc5e130be0e708c9109a5e3fdefdb5d05998d15bc": ["v0.1.0-rc.1"]
