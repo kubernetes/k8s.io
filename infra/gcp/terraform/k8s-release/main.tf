@@ -36,6 +36,7 @@ module "project" {
     "cloudbuild.googleapis.com",
     "cloudkms.googleapis.com",
     "secretmanager.googleapis.com",
+    "iam.googleapis.com",
     "iamcredentials.googleapis.com",
     "pubsub.googleapis.com",
   ]
