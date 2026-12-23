@@ -6,7 +6,7 @@ spec:
   destination:
     namespace: elekto
     name: gke-aaa
-  project: default
+  project: gke
   source:
     path: kubernetes/gke-aaa/elekto
     repoURL: https://github.com/kubernetes/k8s.io

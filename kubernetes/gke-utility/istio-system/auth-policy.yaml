@@ -12,6 +12,8 @@ spec:
     name: oauth2-proxy
   rules:
     - to:
+        # /oauth2/* is the login itself (callback, sign out). It has to stay exempt on every host here,
+        # and the HTTPRoute in helm/oauth2-proxy.yaml sends it to oauth2-proxy instead of the app.
         # we want to force auth to argo.k8s.io/* except /api/badge for embedding badges in README.md
         - operation:
             hosts:
@@ -19,6 +21,7 @@ spec:
               - argo.k8s.io:*
             notPaths:
               - "/api/badge"
+              - "/oauth2/*"
         # we want to force auth to atlantis.k8s.io/* except /events
         - operation:
             hosts:
@@ -26,3 +29,4 @@ spec:
               - atlantis.k8s.io:*
             notPaths:
               - "/events"
+              - "/oauth2/*"
