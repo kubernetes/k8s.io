@@ -1,0 +1,12 @@
+[project]
+name = "k8s-dns"
+version = "0.1.0"
+description = "OctoDNS configuration for Kubernetes community domains"
+requires-python = ">=3.13"
+dependencies = [
+    "octodns>=1.22.0",
+    "octodns-googlecloud>=1.1.0",
+]
+
+[tool.uv]
+package = false

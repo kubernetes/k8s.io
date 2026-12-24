@@ -670,3 +670,18 @@ dra-driver-cpu.sigs:
 model-serving-signals.sigs:
   type: CNAME
   value: model-serving-signals.netlify.app.
+# kops testing e2e for digital ocean.
+test-cncf-do:
+  type: NS
+  values:
+  - ns1.digitalocean.com.
+  - ns2.digitalocean.com.
+  - ns3.digitalocean.com.
+# Kops testing e2e (@justinsb).
+tests-kops-aws:
+  type: NS
+  values:
+  - ns-319.awsdns-39.com.
+  - ns-557.awsdns-05.net.
+  - ns-1091.awsdns-08.org.
+  - ns-1922.awsdns-48.co.uk.
