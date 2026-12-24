@@ -1,0 +1,38 @@
+apiVersion: networking.gke.io/v1
+kind: GCPWasmPlugin
+metadata:
+  name: redirector
+spec:
+  versions:
+    - name: v1
+      description: "k8s.io vanity URLs, regex redirects, and go-get responder"
+      image: us-central1-docker.pkg.dev/kubernetes-public/images/wasm-redirector:v1
+      weight: 1000000
+  logConfig:
+    enabled: true
+    sampleRate: 100000
+    minLogLevel: INFO
+---
+apiVersion: networking.gke.io/v1
+kind: GCPTrafficExtension
+metadata:
+  name: redirector
+  namespace: redirector
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: redirector
+  extensionChains:
+    - name: vanity-redirects
+      matchCondition:
+        celExpressions:
+          - celMatcher: "request.path.startsWith('/')"
+      extensions:
+        - name: redirector
+          supportedEvents:
+            - RequestHeaders
+          backendRef:
+            group: networking.gke.io
+            kind: GCPWasmPlugin
+            name: redirector
