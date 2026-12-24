@@ -6,7 +6,6 @@ We have several endpoints that we serve via Fastly.
 
 dl.k8s.dev main purpose is to test CDN changes and then apply it to dl.k8s.io
 
-
 Traffic Flow Diagram
 
 dl.k8s.io -> Fastly CDN -> GCS Bucket
