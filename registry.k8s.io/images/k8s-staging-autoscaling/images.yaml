@@ -1,6 +1,8 @@
 - name: charts/cluster-autoscaler
   dmap:
     "sha256:e787a8546116c73931e73c34cd7de5411d7447569897b1e4a8071405a08908a4": ["9.60.0"]
+    "sha256:b0dc2a7d8dbf994fb3c3b41e05bc5ed4c2db698a6b7eb5e8f736794bd1d6bc35": ["9.60.1"]
+    "sha256:44de08dcacecc384f1c4e69a0ea9519cac03392e246db6a7dfcca95c0d3a1cb8": ["9.61.0"]
 - name: cluster-autoscaler
   dmap:
     "sha256:60a75bd24a4121adf5de16cdad76a52295d33aa8aa7c2945b4a9a1a8d2ac17f0": ["v1.14.8"]
