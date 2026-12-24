@@ -6,7 +6,7 @@ spec:
   destination:
     namespace: kops-discovery
     server: https://kubernetes.default.svc
-  project: default
+  project: gke
   source:
     path: kubernetes/gke-utility/kops-discovery
     repoURL: https://github.com/kubernetes/k8s.io

@@ -1,3 +1,26 @@
+# Argo CD creates the default project without any limits if it isn't declared here.
+# It only holds the argocd and apps applications; everything else has its own project.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: default
+spec:
+  description: Argo CD and the app of apps
+  sourceRepos:
+    - https://github.com/kubernetes/k8s.io
+  destinations:
+    - name: gke-utility
+      namespace: argocd
+  clusterResourceWhitelist:
+    - group: ''
+      kind: Namespace
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+---
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
@@ -12,6 +35,21 @@ spec:
   clusterResourceWhitelist:
     - group: '*'
       kind: '*'
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: atlantis
+spec:
+  description: Atlantis. No other project can deploy to its namespace
+  sourceRepos:
+    - https://github.com/kubernetes/k8s.io
+  destinations:
+    - name: gke-utility
+      namespace: atlantis
+  clusterResourceWhitelist:
+    - group: ''
+      kind: Namespace
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
@@ -35,10 +73,43 @@ metadata:
 spec:
   description: Applications on GKE clusters
   sourceRepos:
-    - '*'
+    - https://github.com/kubernetes/k8s.io
+    - https://github.com/kubernetes-sigs/gateway-api
+    - https://blob.istio.io/istio-release/charts
+    - https://charts.external-secrets.io
+    - https://charts.jetstack.io
+    - https://grafana.github.io/helm-charts
+    - https://oauth2-proxy.github.io/manifests
+    - https://prometheus-community.github.io/helm-charts
   destinations:
-    - name: gke-*
+    - name: gke-aaa
       namespace: '*'
+    - name: gke-prow
+      namespace: '*'
+    - name: gke-prow-build
+      namespace: '*'
+    - name: gke-prow-build-trusted
+      namespace: '*'
+    # gke-utility also runs Argo CD and Atlantis, which have their own projects,
+    # so list the namespaces that are allowed there.
+    - name: gke-utility
+      namespace: cert-manager
+    - name: gke-utility
+      namespace: datadog
+    - name: gke-utility
+      namespace: external-secrets
+    - name: gke-utility
+      namespace: istio-system
+    - name: gke-utility
+      namespace: kops-discovery
+    - name: gke-utility
+      namespace: kube-system # cert-manager's leader election roles
+    - name: gke-utility
+      namespace: mimir
+    - name: gke-utility
+      namespace: monitoring
+    - name: gke-utility
+      namespace: oauth2-proxy
   clusterResourceWhitelist:
     - group: '*'
       kind: '*'
@@ -53,12 +124,10 @@ spec:
     - name: admin
       description: Full access to IBM project resources
       groups:
-        - kubernetes:k8s-infra-ibm-admins
+        - kubernetes:sig-k8s-infra-ibm-s390x-admins
+        - kubernetes:sig-k8s-infra-ibm-ppc64le-admins
       policies:
         - p, proj:ibm:admin, applications, *, ibm/*, allow
-        - p, proj:ibm:admin, applicationsets, *, ibm/*, allow
-        - p, proj:ibm:admin, repositories, *, ibm/*, allow
-        - p, proj:ibm:admin, clusters, *, ibm/*, allow
         - p, proj:ibm:admin, logs, *, ibm/*, allow
         - p, proj:ibm:admin, exec, *, ibm/*, allow
   sourceRepos:

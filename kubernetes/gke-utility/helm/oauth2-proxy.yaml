@@ -1,18 +1,21 @@
 config:
   existingSecret: oauth2-proxy-creds
+  # __Host- makes browsers keep the cookie on the exact host that set it
+  cookieName: __Host-oauth2_proxy
 
+# argo.k8s.io and atlantis.k8s.io each serve their own /oauth2/callback and get their own cookie.
+# oauth2-proxy works out both from the Host header, so leave redirect-url, cookie-domain and
+# reverse-proxy unset. A new host also needs its callback URL added to the GitHub OAuth app, and
+# entries in whitelist-domain, the HTTPRoute below and istio-system/auth-policy.yaml.
 extraArgs:
   provider: github
   github-org: kubernetes
-  redirect-url: https://oauth2-proxy.k8s.io/oauth2/callback
-  reverse-proxy: true
-  pass-access-token: true
   pass-user-headers: true
   pass-authorization-header: true
   cookie-samesite: lax
-  cookie-domain: .k8s.io
+  cookie-expire: 12h
   set-xauthrequest: true
-  whitelist-domain: "*.k8s.io"
+  whitelist-domain: argo.k8s.io,atlantis.k8s.io
   skip-provider-button: true
   skip-jwt-bearer-tokens: true
   upstream: static://200
@@ -43,12 +46,17 @@ extraObjects:
       namespace: "{{ .Release.Namespace }}"
     spec:
       hostnames:
-        - oauth2-proxy.k8s.io
+        - argo.k8s.io
+        - atlantis.k8s.io
       parentRefs:
         - name: istio-ingressgateway
           namespace: istio-system
           sectionName: https
       rules:
-        - backendRefs:
+        - matches:
+            - path:
+                type: PathPrefix
+                value: /oauth2
+          backendRefs:
             - name: oauth2-proxy
               port: 80

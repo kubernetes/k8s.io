@@ -6,7 +6,7 @@ spec:
   destination:
     namespace: atlantis
     server: https://kubernetes.default.svc
-  project: default
+  project: atlantis
   source:
     path: kubernetes/gke-utility/atlantis
     repoURL: https://github.com/kubernetes/k8s.io

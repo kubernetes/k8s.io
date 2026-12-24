@@ -4,7 +4,7 @@ metadata:
   name: argocd-rbac-cm
 data:
   policy.csv: |
-    p, role:ibm-admin, projects, *, ibm, allow
+    p, role:ibm-admin, projects, get, ibm, allow
     g, kubernetes:sig-k8s-infra-leads, role:admin
     g, kubernetes:sig-k8s-infra-community-sres, role:readonly
     g, kubernetes:sig-k8s-infra-ibm-s390x-admins, role:ibm-admin
