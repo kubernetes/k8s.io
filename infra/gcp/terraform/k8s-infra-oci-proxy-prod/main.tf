@@ -22,8 +22,8 @@ locals {
 module "oci-proxy" {
   source = "../modules/oci-proxy"
   // ***** production vs staging variables inputs *****
-  // v20261021-v0.8.1
-  digest               = "sha256:58cc47ae80df4dea70445877aad4c1742a9928d7bf4a26dbdbe8cfbbec90162d"
+  // v20261210-v0.8.2
+  digest               = "sha256:c44ec072922c93d980d3d6cca45a072dba699ef47d59bd053a8932b7d0047022"
   domain               = "registry.k8s.io"
   project_id           = local.project_id
   service_account_name = "oci-proxy-prod"
