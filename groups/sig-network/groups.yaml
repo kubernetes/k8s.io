@@ -61,6 +61,28 @@ groups:
       MembersCanPostAsTheGroup: "false"
       ReconcileMembers: "false"
 
+  - email-id: gateway-api-security@kubernetes.io
+    name: gateway-api-security
+    description: |-
+      Private mailing list for the Gateway API Security Response Committee.
+    settings:
+      AllowWebPosting: "false"
+      ReconcileMembers: "true"
+      WhoCanPostMessage: "ANYONE_CAN_POST"
+      WhoCanViewGroup: "ALL_MEMBERS_CAN_VIEW"
+      WhoCanDiscoverGroup: "ALL_MEMBERS_CAN_DISCOVER"
+    owners:
+      - katz@redhat.com
+      - nick@isovalent.com
+      - robertjscott@google.com
+    members:
+      - ciaras44444@gmail.com
+      - david.jumani@solo.io
+      - ericbish.work@gmail.com
+      - flynn@buoyant.io
+      - norwin.schnyder@gmail.com
+      - rostislavb@google.com
+
 
   - email-id: k8s-infra-staging-networking@kubernetes.io
     name: k8s-infra-staging-networking
