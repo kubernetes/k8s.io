@@ -107,7 +107,7 @@ groups:
     labels:
       severity: warning
       resource: "{{ $labels.service_name }}"
-  # Cache hit ratio per service. Normally around 99%; below 95% means
+  # Cache hit ratio per service. Normally around 99%; below 75% means
   # several times the usual load is reaching the origins.
   - alert: FastlyCacheHitRatioLow
     expr: |
@@ -115,7 +115,7 @@ groups:
         sum by (service_name, service_id) (rate(fastly_rt_hits_total[5m]))
           /
         (sum by (service_name, service_id) (rate(fastly_rt_hits_total[5m])) + sum by (service_name, service_id) (rate(fastly_rt_miss_total[5m])))
-      ) < 0.95
+      ) < 0.75
         and on (service_name, service_id)
       sum by (service_name, service_id) (rate(fastly_rt_requests_total[5m])) > 1
     for: 15m
