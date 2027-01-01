@@ -1,9 +1,9 @@
 # The top-level k8s.io zone
 '':
   - type: A
-    value: 34.107.204.206 # Our vanity redirector, hosted in GKE
+    value: 136.81.50.172 # Our vanity redirector, hosted in GKE
   - type: AAAA
-    value: "2600:1901:0:26f3::" # Our vanity redirector, hosted in GKE
+    value: "2600:1901:0:4221::" # Our vanity redirector, hosted in GKE
   - type: MX
     values:
     - exchange: aspmx.l.google.com.
@@ -46,9 +46,9 @@ dummy:
 # becomes different from the main record. (@thockin)
 redirect:
   - type: A
-    value: 34.107.204.206
+    value: 136.81.50.172
   - type: AAAA
-    value: "2600:1901:0:26f3::"
+    value: "2600:1901:0:4221::"
 # Main docs site is a redirect (@chenopis)
 docs:
   type: CNAME
@@ -57,11 +57,11 @@ docs:
 '*.docs':
   type: CNAME
   value: kubernetes.netlify.app.
-# Create a dummy A record so that the Let's Encrypt TXT records are not caught
-# by the wildcard CNAME record. (@ixdy)
-_acme-challenge.docs:
-  type: A
-  value: 0.0.0.0
+
+_acme-challenge_gal4bsaykwdusklg:
+  type: CNAME
+  value: 99b21add-f900-49bc-b8ef-d352aba82c48.2.authorize.certificatemanager.goog.
+
 # Dummy A record used for e2e tests to reach an invalid registry:
 invalid.registry:
   type: A

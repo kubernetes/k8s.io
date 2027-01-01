@@ -67,11 +67,10 @@ docs:
 '*.docs':
   type: CNAME
   value: kubernetes.netlify.app.
-# Create a dummy A record so that the Let's Encrypt TXT records are not caught
-# by the wildcard CNAME record. (@ixdy)
-_acme-challenge.docs:
-  type: A
-  value: 0.0.0.0
+
+_acme-challenge_gal4bsaykwdusklg:
+  type: CNAME
+  value: 01817c1b-153d-4381-a53f-18a09208036f.5.authorize.certificatemanager.goog.
 
 # Prove that we own these github orgs. sig-contributor-experience
 _gh-kubernetes-e:
